@@ -47,6 +47,14 @@
    "url": "card/admin/",
    "note": "명함 내용은 명함 관리 화면(명함 서버 로그인)에서 고칩니다. 방문자 수는 위 방문자 표에 함께 나옵니다.",
    "updated": "2026-10-31T12:19:09.321Z"
+  },
+  "teacher-re-2027": {
+   "title": "과학과제 연구 수강 안내 · 교사용 발표",
+   "path": "teacher/re-2027/",
+   "kind": "single",
+   "updated": "2026-12-01T16:09:17.896Z",
+   "epk": "BMQBg+/9t3a27+IKwb5t+0d5MeJH5Ac10IRysZu0XPvCi2qrdiT6qyNp2tQsP/Q20mgs0EuXK0hwkgFCABG6h9w=",
+   "blob": "BGz4Mh/46cLDAXJnGpb4LSX9zvqHf6Svb1bg0D/IakLyRcsI5PuNNKgx49EgLvZjEyqNraspGGK3xR2/g+aUJ75juGOR7Ywt4a2reYpsBuhMPGfr5w6GaluofLqxztER+Wa4pA=="
   }
  },
  "order": [
@@ -54,7 +62,8 @@
   "ig2",
   "steam1031",
   "stats",
-  "card"
+  "card",
+  "teacher-re-2027"
  ],
  "adminUpdated": "2026-10-31T11:01:57.272Z"
 }

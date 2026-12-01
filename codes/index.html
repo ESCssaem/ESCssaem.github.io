@@ -41,6 +41,10 @@
       .msg { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; color: var(--warn); white-space: pre-wrap; }
       .msg.ok { color: var(--accent); }
       .note { font-size: 13px; color: var(--dim); line-height: 1.6; }
+      a.btn { display: inline-block; font-weight: 700; padding: 9px 15px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; }
+      .card.go { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+      .card.go p { margin: 0; }
+      .card.go[hidden] { display: none; }
       @media (max-width: 520px) { .code { grid-template-columns: 1fr auto auto; } .code b { grid-column: 1 / -1; } }
       .stats { overflow-x: auto; }
       .stats table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -57,11 +61,16 @@
       <div class="crumb"><a href="../">ESC쌤의 수업 앱</a> › 접속 코드 관리</div>
       <h1>접속 코드 관리</h1>
       <p class="lead">홈페이지에 올린 자료들의 접속 코드를 한곳에서 보고 바꿉니다. 관리자 코드(또는 복구 키)로 엽니다.</p>
+      <!-- 통합과학2는 자체 관리 화면(ig2/admin/, 서버 로그인·escrow·확정)에서만 바꾼다. 금고를 열기 전에도 바로 보이게 #app 밖에 둔다. -->
+      <section class="card go" id="ig2-quick">
+        <p class="note">통합과학2 코드는 별도 관리 화면에서 관리자 교사판 코드로 로그인해 바꿉니다.</p>
+        <a class="btn" href="../ig2/admin/" target="_blank" rel="noopener noreferrer">통합과학2 접속 코드 바꾸기 →</a>
+      </section>
       <div id="app"><noscript>이 화면은 JavaScript가 필요합니다.</noscript></div>
       <footer>관리자 코드·복구 키·GitHub 토큰은 이 창의 메모리에만 있고 어디에도 저장하지 않습니다. 창을 닫거나 '잠그기'를 누르면 사라집니다. 공용 기기에서는 쓰지 마세요.</footer>
     </main>
     <!-- 고칠 때마다 ?v= 숫자를 올린다(GitHub Pages가 파일을 10분 동안 브라우저에 저장해 두어 옛 admin.js와 새 금고가 섞이지 않게) -->
     <script src="core.js?v=5"></script>
-    <script src="admin.js?v=5"></script>
+    <script src="admin.js?v=6"></script>
   </body>
 </html>

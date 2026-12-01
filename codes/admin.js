@@ -9,6 +9,7 @@
   const DRY = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && /[?&]dry=1/.test(location.search);
   const ED_NAMES = { teacher: "교사", colleague: "동교과 교사", student: "학생" };
   const app = document.getElementById("app");
+  const ig2Quick = document.getElementById("ig2-quick");
   const enc = new TextEncoder(), dec = new TextDecoder();
   let st = null; // {vault, pk8, secrets, ig1: {id: {K, admin}}, token}
 
@@ -69,6 +70,7 @@
 
   // ── 잠금 해제 ──
   function renderLock(msgText) {
+    if (ig2Quick) ig2Quick.hidden = false;
     let mode = "code";
     const input = el("input", { type: "password", id: "secret", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
     const lab = el("label", { class: "f", for: "secret", text: "관리자 코드" });
@@ -143,12 +145,20 @@
     return [toggle, box];
   }
 
+  function manageLink(it) {
+    if (it.path !== "ig2/") return el("a", { href: "../" + it.url, text: "관리 화면 열기 →" });
+    return el("div", { class: "row", style: "margin-top:8px" },
+      el("a", { class: "btn", href: "../" + it.url, target: "_blank", rel: "noopener noreferrer",
+        text: "통합과학2 접속 코드 바꾸기 →" }),
+      el("span", { class: "note", text: "관리자 교사판 코드로 로그인한 뒤 코드를 바꾸고 GitHub 토큰을 넣어 저장합니다." }));
+  }
+
   function itemCard(id) {
     const it = st.vault.items[id], s = st.secrets[id];
     const card = el("section", { class: "card" }, el("h2", { text: it.title }),
       el("p", { class: "sub" }, el("a", { href: "../" + it.path, target: "_blank", rel: "noopener", text: "escssaem.github.io/" + it.path })));
     if (it.kind === "link") {
-      card.append(el("p", { class: "note", text: it.note || "" }), el("a", { href: "../" + it.url, text: "관리 화면 열기 →" }));
+      card.append(el("p", { class: "note", text: it.note || "" }), manageLink(it));
       return card;
     }
     if (it.kind === "single") {
@@ -265,6 +275,7 @@
 
   function renderMain() {
     const items = st.vault.order.filter((id) => st.vault.items[id].kind !== "stats");
+    if (ig2Quick) ig2Quick.hidden = items.some(id => st.vault.items[id].path === "ig2/");
     app.replaceChildren(tokenCard(), statsCard(), ...items.map(itemCard), adminCard());
   }
 
