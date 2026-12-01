@@ -25,6 +25,35 @@
   };
   const fresh = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
 
+  // ── 통합과학2: ig2/admin-v2.js 화면(IG2Admin.mount)을 이 화면 안에 연다 ──
+  // 한 번에 하나만 열고, 금고를 열거나 잠가 화면이 바뀌면(또는 창을 떠나면) 지운다(IG2 세션·AR·입력 모두 메모리에서 정리).
+  let ig2 = null; // {handle, host, btn}
+  const IG2_OPEN = "통합과학2 코드 열기";
+  function closeIG2() {
+    if (!ig2) return;
+    const { handle, host, btn } = ig2;
+    ig2 = null;
+    handle.dispose();
+    host.replaceChildren(); host.hidden = true;
+    btn.textContent = IG2_OPEN; btn.setAttribute("aria-expanded", "false");
+  }
+  // getPat: 금고가 열려 있을 때만 넘긴다(위쪽 'GitHub 토큰' 칸 값, 메모리에서만 읽음).
+  function ig2Panel(getPat) {
+    const host = el("div", { class: "ig2-inline", hidden: true });
+    const btn = el("button", { type: "button", "aria-expanded": "false", on: { click: () => {
+      if (ig2 && ig2.btn === btn) { closeIG2(); return; }
+      closeIG2();
+      host.hidden = false;
+      if (!window.IG2Admin) { host.replaceChildren(el("p", { class: "msg", text: "통합과학2 관리 스크립트를 불러오지 못했습니다. 새로고침해 주세요." })); return; }
+      ig2 = { handle: window.IG2Admin.mount(host, { embedded: true, getPat }), host, btn };
+      btn.textContent = "닫기"; btn.setAttribute("aria-expanded", "true");
+    } } }, IG2_OPEN);
+    return el("div", {}, el("div", { class: "row", style: "margin-top:8px" }, btn,
+      el("span", { class: "note", text: "통합과학2는 자체 관리 서버로 바꾸므로 이 금고와 별도로 관리자 교사판 코드(또는 복구 키트)로 로그인합니다. 닫거나 잠그면 로그아웃됩니다." })), host);
+  }
+  if (ig2Quick) ig2Quick.append(ig2Panel(null));
+  window.addEventListener("pagehide", closeIG2);
+
   // ── GitHub ──
   async function gh(method, url, body) {
     const r = await fetch(REPO + url, {
@@ -70,6 +99,7 @@
 
   // ── 잠금 해제 ──
   function renderLock(msgText) {
+    closeIG2();
     if (ig2Quick) ig2Quick.hidden = false;
     let mode = "code";
     const input = el("input", { type: "password", id: "secret", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
@@ -147,10 +177,7 @@
 
   function manageLink(it) {
     if (it.path !== "ig2/") return el("a", { href: "../" + it.url, text: "관리 화면 열기 →" });
-    return el("div", { class: "row", style: "margin-top:8px" },
-      el("a", { class: "btn", href: "../" + it.url, target: "_blank", rel: "noopener noreferrer",
-        text: "통합과학2 접속 코드 바꾸기 →" }),
-      el("span", { class: "note", text: "관리자 교사판 코드로 로그인한 뒤 코드를 바꾸고 GitHub 토큰을 넣어 저장합니다." }));
+    return ig2Panel(() => (st && st.token) || "");
   }
 
   function itemCard(id) {
@@ -275,6 +302,7 @@
 
   function renderMain() {
     const items = st.vault.order.filter((id) => st.vault.items[id].kind !== "stats");
+    closeIG2();
     if (ig2Quick) ig2Quick.hidden = items.some(id => st.vault.items[id].path === "ig2/");
     app.replaceChildren(tokenCard(), statsCard(), ...items.map(itemCard), adminCard());
   }
