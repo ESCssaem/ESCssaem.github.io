@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
-    <!-- science-educator-card…: 통합과학2 관리 서버(ig2/admin-v2.js를 이 화면 안에서 쓸 때). -->
+    <!-- science-educator-card…: 통합과학2 관리 서버(codes/ig2.js가 금고의 교사 코드로 자동 로그인). -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com https://escssaem-counter.escssaem.workers.dev https://science-educator-card.escssaem.chatgpt.site; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <title>접속 코드 관리</title>
     <meta name="theme-color" content="#141f29" />
@@ -43,18 +43,6 @@
       .msg.ok { color: var(--accent); }
       .note { font-size: 13px; color: var(--dim); line-height: 1.6; }
       @media (max-width: 520px) { .code { grid-template-columns: 1fr auto auto; } .code b { grid-column: 1 / -1; } }
-      /* 통합과학2: ig2/admin-v2.js 화면을 이 칸 안에 그린다(그쪽 클래스 이름 그대로) */
-      .ig2-inline { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-      .ig2-inline h3 { margin: 0 0 10px; font-size: 16px; }
-      .ig2-inline h4 { margin: 12px 0 6px; font-size: 14px; }
-      .ig2-inline .card { background: var(--bg); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-      .ig2-inline .card.warn { border-color: var(--warn); }
-      .ig2-inline .row { margin-top: 8px; }
-      .ig2-inline input[type=password], .ig2-inline input[type=text] { background: var(--card); }
-      .ig2-inline input[type=file] { max-width: 100%; font-size: 13px; }
-      .ig2-inline .coderow { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
-      .ig2-inline .coderow label { font-weight: 700; font-size: 14px; }
-      @media (max-width: 520px) { .ig2-inline .coderow { grid-template-columns: 1fr auto auto; } .ig2-inline .coderow label { grid-column: 1 / -1; } .ig2-inline .card { padding: 12px; } }
       .stats { overflow-x: auto; }
       .stats table { width: 100%; border-collapse: collapse; font-size: 14px; }
       .stats th, .stats td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
@@ -70,18 +58,14 @@
       <div class="crumb"><a href="../">ESC쌤의 수업 앱</a> › 접속 코드 관리</div>
       <h1>접속 코드 관리</h1>
       <p class="lead">홈페이지에 올린 자료들의 접속 코드를 한곳에서 보고 바꿉니다. 관리자 코드(또는 복구 키)로 엽니다.</p>
-      <!-- 통합과학2는 자체 관리 서버(로그인·escrow·확정)로 바꾼다. 금고를 열기 전에도 이 화면 안에서 열 수 있게 #app 밖에 둔다(admin.js가 버튼을 붙임). -->
-      <section class="card" id="ig2-quick">
-        <h2>통합과학2</h2>
-        <p class="note">금고를 열지 않아도 여기서 바로 통합과학2 접속 코드를 보고 바꿀 수 있습니다.</p>
-      </section>
       <div id="app"><noscript>이 화면은 JavaScript가 필요합니다.</noscript></div>
       <footer>관리자 코드·복구 키·GitHub 토큰은 이 창의 메모리에만 있고 어디에도 저장하지 않습니다. 창을 닫거나 '잠그기'를 누르면 사라집니다. 공용 기기에서는 쓰지 마세요.</footer>
     </main>
     <!-- 고칠 때마다 ?v= 숫자를 올린다(GitHub Pages가 파일을 10분 동안 브라우저에 저장해 두어 옛 admin.js와 새 금고가 섞이지 않게) -->
     <script src="core.js?v=5"></script>
-    <!-- data-ig2-manual: 통합과학2 화면을 스스로 시작하지 않고 admin.js가 버튼을 누를 때 연다(?v=는 ig2/admin/index.html과 같은 숫자) -->
+    <!-- data-ig2-manual: 통합과학2 화면은 시작하지 않고 암호 함수(IG2Core)만 쓴다(?v=는 ig2/admin/index.html과 같은 숫자) -->
     <script src="../ig2/admin-v2.js?v=2" data-ig2-manual></script>
-    <script src="admin.js?v=7"></script>
+    <script src="ig2.js?v=1"></script>
+    <script src="admin.js?v=8"></script>
   </body>
 </html>

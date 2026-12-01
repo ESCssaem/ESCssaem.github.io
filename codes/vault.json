@@ -17,12 +17,12 @@
    "blob": "PmuC7ILar9wfYeEBLVplV/2ZC09eQuupVgaiRvPrEAHcLhl/p0ruXJtw8Y1Y5bN3K46nw9hznHhOJf1Qh56yjxXwdK9VvyrL59U5mPtZ7bcnZotNnFtG4jg="
   },
   "ig2": {
-   "title": "통합과학2 수업 자료",
+   "kind": "ig2",
    "path": "ig2/",
-   "kind": "link",
-   "url": "ig2/admin/",
-   "note": "통합과학2는 자체 관리 화면(교사 코드·복구 키트)에서 코드를 보고 바꿉니다.",
-   "updated": "2026-10-31T11:01:57.299Z"
+   "title": "통합과학2 수업 자료",
+   "updated": "2026-12-01T16:44:56.831Z",
+   "epk": "BF9500BLyHw0krl+XNErN/GdC1q/oW7avGCyxgoxhne+uATryUGwOyuFjL7XZPyLzrDavfDhClXseOv6qxT7C84=",
+   "blob": "Vsm0p7qjTFmR/tEPeKpadcfsEPVvl3dvFl/ycKYM3CojqCFwO/4Pc3Ek0ozJiZlR0poiYH8le2LBQ8ZUat2V4GPw"
   },
   "steam1031": {
    "title": "학교 에너지자립 STEAM프로젝트 성과 발표",
