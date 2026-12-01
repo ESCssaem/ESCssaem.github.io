@@ -37,7 +37,10 @@
       .profile-link { display: flex; flex-direction: column; gap: 4px; margin: -12px 0 8px; padding: 14px 16px; border-radius: 14px;
         background: var(--card); border: 2px solid var(--accent); color: var(--ink); text-decoration: none; font-size: 17px; }
       .profile-link span { font-size: 14px; font-weight: 700; color: var(--accent); }
-      .teacher-link { margin-top: 12px; }
+      .school-work-link { text-decoration: none; flex-direction: column; gap: 4px; }
+      .school-work-link strong { font-size: 17px; }
+      .school-work-link span { font-size: 13px; color: var(--accent); }
+      .school-work-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     </style>
     <script src="/count.js" defer></script>
   </head>
@@ -48,11 +51,6 @@
       <a class="profile-link" href="/card/">
         <b>ESC쌤 디지털 명함 · 강의·연수·연구 협업</b>
         <span>교사 연수·강의와 연구 협업 문의는 명함에서 확인해 주세요 →</span>
-      </a>
-
-      <a class="profile-link teacher-link" href="/teacher/re-2027/">
-        <b>과학과제 연구 수강 안내 · 교사용 발표</b>
-        <span>암호 입력하고 발표 열기 →</span>
       </a>
 
       <h2 class="section">XR 수업 앱 <small>가상현실로 체험하기</small></h2>
@@ -72,6 +70,16 @@
       <h2 class="section">연수, 특강, 발표 등 <small>발표·강의 자료</small></h2>
       <p class="section-lead">교사 연수·특강·성과 발표에서 쓴 자료입니다. 학생 활동 사진과 자료가 들어 있는 것은 접속 코드가 있어야 열립니다.</p>
       <div class="grid" id="apps-talk"><p class="lead">자료 목록을 불러오는 중…</p></div>
+
+      <section id="school-work" aria-labelledby="school-work-heading">
+        <h2 class="section" id="school-work-heading">학교 작업용</h2>
+        <div class="grid">
+          <a class="card school-work-link" href="/teacher/re-2027/">
+            <strong>과학과제 연구 수강 안내 · 교사용 발표</strong>
+            <span>암호로 열기 →</span>
+          </a>
+        </div>
+      </section>
 
       <footer>
         앱은 학교 수업·연수·비영리 교육에 자유롭게 활용할 수 있습니다. 앱이나 그 일부를 복제·수정해 다른 곳에 배포하는 것은 허락하지 않습니다.<br />
